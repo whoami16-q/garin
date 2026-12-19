@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌮 Taquería y Cenaduría GARIN | Ciudad Mante</title>
+  <meta property="og:title" content="🌮 Taquería y Cenaduría GARIN | Ciudad Mante">
+  <meta property="og:description" content="☀ Mañanas (9 AM - 12 PM): Barbacoa y Menudo. 🌙 Noches (7 PM - 11 PM): Bistec, Pastor, Chorizo, Médula, Tripa y Gringas. ¡Junta 4 sellos en caja y la 5ª es GRATIS!">
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      --bg: #090b0f;
+      --surface: #13161f;
+      --card: #191d28;
+      --card-hover: #202534;
+      --border: #272d3d;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #ea580c;
+      --primary-hover: #f97316;
+      --gold: #f59e0b;
+      --green: #22c55e;
+      --wa: #25d366;
+      --blue: #38bdf8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 60px; }
+
+    /* NAVBAR */
+    .navbar { background: rgba(9, 11, 15, 0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+    .nav-left { display: flex; align-items: center; gap: 12px; }
+    .nav-logo { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, rgba(234,88,12,0.25), rgba(245,158,11,0.15)); border: 1px solid rgba(234,88,12,0.4); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .status-pill { font-size: 0.78rem; font-weight: 700; padding: 6px 12px; border-radius: 20px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--muted); }
+    .status-pill.open { background: rgba(34,197,94,0.15); border-color: rgba(34,197,94,0.4); color: var(--green); }
+    .btn-wa { background: var(--wa); color: #090b0f; text-decoration: none; padding: 8px 16px; border-radius: 20px; font-weight: 800; font-size: 0.85rem; transition: transform 0.15s; display: inline-block; }
+    .btn-wa:hover { transform: translateY(-2px); }
+
+    /* HERO */
+    .hero { background: radial-gradient(circle at 50% 0%, rgba(234, 88, 12, 0.25), transparent 65%), linear-gradient(180deg, #13161f 0%, #090b0f 100%); border-bottom: 1px solid var(--border); padding: 52px 20px; text-align: center; }
+    .hero-tag { display: inline-block; background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.35); color: var(--gold); padding: 5px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 800; margin-bottom: 14px; }
+    .hero h1 { font-size: 2.9rem; font-weight: 900; margin-bottom: 12px; letter-spacing: -0.02em; }
+    .hero p { color: var(--muted); max-width: 640px; margin: 0 auto 24px; font-size: 1.05rem; }
+    .hero-btns a { display: inline-block; margin: 5px; padding: 12px 20px; border-radius: 12px; text-decoration: none; font-weight: 700; color: #fff; background: var(--primary); box-shadow: 0 8px 20px rgba(234,88,12,0.28); transition: all 0.2s; }
+    .hero-btns a:hover { transform: translateY(-2px); background: var(--primary-hover); }
+    .hero-btns a.sec { background: rgba(255,255,255,0.04); border: 1px solid var(--border); box-shadow: none; }
+    .hero-btns a.sec:hover { border-color: var(--gold); color: var(--gold); }
+
+    .eyebrow { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; color: var(--primary); display: block; margin-bottom: 6px; text-transform: uppercase; }
+
+    /* 1. MAPA PRIMERO */
+    .mapa-seccion { max-width: 1220px; margin: 36px auto; padding: 28px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; box-shadow: 0 12px 30px rgba(0,0,0,0.35); scroll-margin-top: 85px; }
+    .mapa-info h2 { margin-bottom: 14px; font-size: 1.75rem; }
+    .mapa-info p { color: var(--muted); margin-bottom: 9px; font-size: 0.95rem; }
+    .mapa-info strong { color: var(--text); }
+
+    /* BANNER SELLOS EN CAJA */
+    .sellos-banner { max-width: 1220px; margin: 28px auto; padding: 24px 28px; background: linear-gradient(135deg, #191e29, #12151d); border: 1px solid rgba(245,158,11,0.4); border-radius: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+
+    /* BLOQUES DE MENU + CARRITO (UNO DEBAJO DEL OTRO) */
+    .fila-negocio { display: block; width: 100%; max-width: 1220px; margin: 44px auto; padding: 0 20px; clear: both; scroll-margin-top: 85px; }
+    .grid-menu-carrito { display: grid; grid-template-columns: 1fr 370px; gap: 28px; align-items: start; }
+    .titulo-turno { margin-bottom: 18px; padding-bottom: 12px; border-bottom: 2px solid var(--border); }
+    .titulo-turno h2 { font-size: 1.85rem; }
+    .titulo-turno p { color: var(--muted); font-size: 0.92rem; }
+
+    .productos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 15px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.18s, border-color 0.18s, background 0.18s; }
+    .card:hover { transform: translateY(-3px); border-color: var(--primary); background: var(--card-hover); }
+    .card.star { border-color: rgba(245,158,11,0.45); box-shadow: 0 4px 20px rgba(245,158,11,0.08); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .tag { font-size: 0.7rem; font-weight: 800; padding: 4px 8px; border-radius: 6px; background: rgba(245,158,11,0.16); color: var(--gold); text-transform: uppercase; }
+    .tag.hot { background: rgba(234,88,12,0.18); color: #fb923c; }
+    .tag.blue { background: rgba(56,189,248,0.16); color: var(--blue); }
+    .price { font-size: 1.35rem; font-weight: 800; color: var(--green); }
+    .card h4 { margin-bottom: 6px; font-size: 1.08rem; }
+    .card p { font-size: 0.84rem; color: var(--muted); margin-bottom: 16px; }
+    .btn-add { width: 100%; background: #262c3a; color: #fff; border: 1px solid var(--border); padding: 10px; border-radius: 10px; font-weight: 700; cursor: pointer; transition: all 0.15s; }
+    .btn-add:hover { background: var(--primary); border-color: var(--primary); }
+
+    /* CARRITO A LA DERECHA */
+    .carrito { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; position: sticky; top: 82px; box-shadow: 0 12px 30px rgba(0,0,0,0.35); scroll-margin-top: 85px; }
+    .carrito-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .badge { background: rgba(234,88,12,0.2); color: #fb923c; padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 800; }
+    .btn-clear { background: none; border: none; color: var(--muted); font-size: 0.75rem; cursor: pointer; text-decoration: underline; margin-left: 8px; }
+    .btn-clear:hover { color: #f87171; }
+    .aviso { background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.3); color: #fca5a5; padding: 9px 12px; border-radius: 10px; font-size: 0.8rem; margin-bottom: 12px; }
+    .lista-items { max-height: 220px; overflow-y: auto; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 10px 0; margin-bottom: 12px; }
+    .item-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: 0.86rem; }
+    .btn-qty { background: var(--card); border: 1px solid var(--border); color: #fff; width: 26px; height: 26px; border-radius: 6px; cursor: pointer; font-weight: 800; }
+    .btn-qty:hover { border-color: var(--primary); color: var(--primary); }
+    .carrito label { display: block; font-size: 0.78rem; color: var(--muted); margin: 9px 0 4px; font-weight: 600; }
+    .carrito select, .carrito input { width: 100%; background: var(--bg); border: 1px solid var(--border); color: #fff; padding: 9px 10px; border-radius: 10px; font-size: 0.85rem; }
+    .total-row { display: flex; justify-content: space-between; align-items: center; margin: 16px 0; }
+    .total-row h2 { color: var(--green); font-size: 1.7rem; }
+    .btn-wa-send { width: 100%; background: var(--wa); color: #090b0f; border: none; padding: 14px; border-radius: 12px; font-weight: 800; font-size: 0.98rem; cursor: pointer; box-shadow: 0 8px 20px rgba(37,211,102,0.25); transition: transform 0.15s; }
+    .btn-wa-send:hover { transform: translateY(-2px); }
+
+    /* SEPARADOR ENTRE NEGOCIO DE MAÑANA Y DE NOCHE */
+    .separador-turnos { max-width: 1220px; margin: 64px auto; padding: 18px; text-align: center; background: linear-gradient(90deg, transparent, #161a24, transparent); border-top: 2px dashed var(--primary); border-bottom: 2px dashed var(--primary); font-weight: 800; letter-spacing: 1px; color: var(--gold); font-size: 0.9rem; }
+
+    /* SECCIONES EXTRA ABAJO: RESEÑAS, DIFERENCIADORES Y FAQ */
+    .extra-section { max-width: 1220px; margin: 64px auto; padding: 0 20px; scroll-margin-top: 85px; }
+    .section-head { text-align: center; margin-bottom: 32px; }
+    .section-head h2 { font-size: 2rem; margin-bottom: 8px; }
+    .section-head p { color: var(--muted); max-width: 600px; margin: 0 auto; }
+
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .feature-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+    .feature-icon { font-size: 2rem; margin-bottom: 10px; display: block; }
+    .feature-box h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .feature-box p { color: var(--muted); font-size: 0.9rem; }
+
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .review-card { background: linear-gradient(160deg, #191d28, #12151e); border: 1px solid var(--border); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
+    .stars { color: var(--gold); font-size: 1.05rem; letter-spacing: 2px; margin-bottom: 10px; }
+    .review-text { color: #e2e8f0; font-size: 0.92rem; font-style: italic; margin-bottom: 16px; }
+    .reviewer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 12px; font-size: 0.82rem; }
+    .reviewer strong { color: var(--text); }
+    .reviewer span { color: var(--muted); }
+
+    .faq-list { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    details { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 20px; }
+    summary { font-weight: 700; cursor: pointer; font-size: 1rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    summary::after { content: '+'; color: var(--primary); font-size: 1.3rem; font-weight: 800; }
+    details[open] summary::after { content: '−'; }
+    details p { color: var(--muted); font-size: 0.9rem; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+
+    .cta-final { max-width: 1220px; margin: 60px auto 0; padding: 0 20px; }
+    .cta-box { background: radial-gradient(circle at top right, rgba(234,88,12,0.25), transparent 60%), var(--surface); border: 1px solid rgba(234,88,12,0.4); border-radius: 20px; padding: 36px 28px; text-align: center; }
+    .cta-box h2 { font-size: 1.9rem; margin-bottom: 10px; }
+    .cta-box p { color: var(--muted); max-width: 580px; margin: 0 auto 22px; }
+
+    .toast { position: fixed; bottom: 22px; right: 22px; background: #16a34a; color: #fff; padding: 12px 18px; border-radius: 12px; font-weight: 700; font-size: 0.88rem; box-shadow: 0 10px 25px rgba(0,0,0,0.4); opacity: 0; transform: translateY(15px); pointer-events: none; transition: all 0.25s; z-index: 300; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer { text-align: center; padding: 28px; color: var(--muted); border-top: 1px solid var(--border); margin-top: 60px; font-size: 0.85rem; }
+
+    @media (max-width: 850px) {
+      .mapa-seccion, .grid-menu-carrito { grid-template-columns: 1fr; }
+      .carrito { position: static; }
+      .status-pill { display: none; }
+      .hero h1 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-left">
+      <div class="nav-logo">🌮</div>
+      <div>
+        <strong>Taquería & Cenaduría GARIN</strong><br>
+        <small style="color:var(--muted)">📍 Calle Morelos #305 Sur • Cd. Mante, Tamps.</small>
+      </div>
+    </div>
+    <div class="nav-right">
+      <span id="estado-local" class="status-pill">🕒 Revisando horario...</span>
+      <a href="https://wa.me" target="_blank" class="btn-wa">💬 831 291 2720</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <span class="hero-tag">🔥 2 NEGOCIOS EN 1 MISMO LUGAR • CD. MANTE</span>
+    <h1>Taquería & Cenaduría GARIN</h1>
+    <p>Barbacoa y menudo por las mañanas; tacos al pastor, bistec, chorizo, médula, tripa y gringas por las noches. <strong>Aparta por WhatsApp y junta tus sellos en caja.</strong></p>
+    <div class="hero-btns">
+      <a href="#ubicacion" class="sec">📍 Ubicación</a>
+      <a href="#bloque-manana">☀ Menú Mañana</a>
+      <a href="#bloque-noche">🌙 Menú Noche</a>
+      <a href="#resenas" class="sec">⭐ Reseñas</a>
+    </div>
+  </section>
+
+  <!-- 1. UBICACIÓN Y MAPS PRIMERO -->
+  <section id="ubicacion" class="mapa-seccion">
+    <div class="mapa-info">
+      <span class="eyebrow">VISÍTANOS EN CIUDAD MANTE</span>
+      <h2>📍 Ubicación y Horarios</h2>
+      <p><strong>📌 Dirección:</strong> Calle Morelos #305 Sur, Zona Centro, Ciudad Mante, Tamaulipas.</p>
+      <p><strong>☀ Turno Mañana (9:00 AM - 12:00 PM):</strong> Barbacoa y Menudo.</p>
+      <p><strong>🌙 Turno Noche (7:00 PM - 11:00 PM):</strong> Cenaduría GARIN.</p>
+      <p><strong>🏃 Modalidad:</strong> Consumo en local y para pasar a recoger (sin servicio a domicilio).</p>
+      <br>
+      <a href="https://google.com" target="_blank" class="btn-wa">🗺 Abrir Ruta en Google Maps</a>
+    </div>
+    <div>
+      <iframe src="https://google.com/maps?q=Calle+Morelos+305+Sur,+Ciudad+Mante,+Tamaulipas<iframe src="https://google.com"t=<iframe src="https://google.com"z=16<iframe src="https://google.com"ie=UTF8<iframe src="https://google.com"iwloc=<iframe src="https://google.com"output=embed" width="100%" height="300" style="border:0; border-radius:14px;" loading="lazy"></iframe>
+    </div>
+  </section>
+
+  <!-- BANNER INFORMATIVO DE SELLOS EN CAJA -->
+  <section class="sellos-banner">
+    <div style="max-width: 720px;">
+      <span class="eyebrow">🎟 PROGRAMA DE LEALTAD EN LOCAL</span>
+      <h2 style="font-size: 1.5rem; margin-bottom: 6px;">¡Junta 4 compras y la 5ª es GRATIS!</h2>
+      <p style="color: var(--muted); font-size: 0.92rem;">Solicita tu tarjeta física directamente en caja al recoger o pagar tu pedido. En cada compra <strong>el equipo GARIN te coloca tu sello</strong>:<br>
+      • <strong style="color:var(--gold)">☀ Turno Mañana:</strong> 5 tacos de barbacoa gratis en tu 5ª visita.<br>
+      • <strong style="color:#fb923c">🌙 Turno Noche:</strong> 5 tacos de maíz a elegir gratis en tu 5ª visita.</p>
+    </div>
+    <div style="background: rgba(245,158,11,0.12); border: 1px dashed var(--gold); padding: 14px 20px; border-radius: 14px; text-align: center;">
+      <div style="font-size: 1.5rem; margin-bottom: 4px;">🎟 1 • 2 • 3 • 4 • 🎁</div>
+      <small style="color: var(--gold); font-weight: 800; text-transform: uppercase;">Sellos válidos solo en caja</small>
+    </div>
+  </section>
+
+  <!-- 2. ARRIBA: MENÚ MAÑANA + CARRITO MAÑANA -->
+  <div id="bloque-manana" class="fila-negocio">
+    <div class="titulo-turno">
+      <h2>☀ Mañanas: Barbacoa y Menudo (9:00 AM - 12:00 PM)</h2>
+      <p>Agrega tus platillos de la mañana y apártalos en el carrito de la derecha</p>
+    </div>
+
+    <div class="grid-menu-carrito">
+      <div class="productos-grid">
+        <div class="card">
+          <div><div class="card-top"><span class="tag">Maíz</span><span class="price">$15</span></div><h4>Taco de Barbacoa (Maíz)</h4><p>Barbacoa de res recién salida con cebolla, cilantro y salsa.</p></div>
+          <button class="btn-add" onclick="agregar('manana','Taco Barbacoa Maíz',15)">+ Agregar</button>
+        </div>
+        <div class="card">
+          <div><div class="card-top"><span class="tag">Harina</span><span class="price">$25</span></div><h4>Taco de Barbacoa (Harina)</h4><p>Tortilla de harina calientita bien servida con barbacoa jugosa.</p></div>
+          <button class="btn-add" onclick="agregar('manana','Taco Barbacoa Harina',25)">+ Agregar</button>
+        </div>
+        <div class="card">
+          <div><div class="card-top"><span class="tag">Especial</span><span class="price">$55</span></div><h4>Torta de Barbacoa</h4><p>Bolillo recién calentado relleno de barbacoa con verdura y salsa.</p></div>
+          <button class="btn-add" onclick="agregar('manana','Torta de Barbacoa',55)">+ Agregar</button>
+        </div>
+        <div class="card">
+          <div><div class="card-top"><span class="tag hot">En Local</span><span class="price">$80</span></div><h4>Menudo Chico (Local)</h4><p>Plato chico de menudo calientito servido en el local con tortillas.</p></div>
+          <button class="btn-add" onclick="agregar('manana','Menudo Chico (Local)',80)">+ Agregar</button>
+        </div>
+        <div class="card">
+          <div><div class="card-top"><span class="tag hot">En Local</span><span class="price">$100</span></div><h4>Menudo Grande (Local)</h4><p>Plato grande de menudo bien servido para disfrutar en el local.</p></div>
+          <button class="btn-add" onclick="agregar('manana','Menudo Grande (Local)',100)">+ Agregar</button>
+        </div>
+        <div class="card">
+          <div><div class="card-top"><span class="tag blue">Para Llevar</span><span class="price">$120</span></div><h4>Menudo para Llevar</h4><p>Porción completa bien empacada con tortillas, cebolla, limón y chile.</p></div>
+          <button class="btn-add" onclick="agregar('manana','Menudo Para Llevar',120)">+ Agregar</button>
+        </div>
+        <div class="card star">
+          <div><div class="card-top"><span class="tag">⭐ Por Peso</span><span class="price">$450</span></div><h4>1 Kilo de Barbacoa</h4><p>Con tortillas, verdura y salsas (si quieres 1/4 o 1/2 kg ponlo en notas).</p></div>
+          <button class="btn-add" onclick="agregar('manana','1 Kilo de Barbacoa',450)">+ Agregar Kilo</button>
+        </div>
+        <div class="card">
+          <div><div class="card-top"><span class="tag blue">Bebida</span><span class="price">$25</span></div><h4>Agua Fresca 1/2 Litro</h4><p>Horchata o Jamaica natural recién preparada.</p></div>
+          <button class="btn-add" onclick="agregar('manana','Agua Fresca 1/2L',25)">+ Agregar</button>
+        </div>
+      </div>
+
+      <aside id="carrito-manana" class="carrito">
+        <div class="carrito-head">
+          <h3>☀ Carrito Mañana</h3>
+          <div><span id="badge-manana" class="badge">0 art.</span><button class="btn-clear" onclick="vaciar('manana')">Vaciar</button></div>
+        </div>
+        <div class="aviso">⚠ Sin domicilio: Recoge en Morelos #305 Sur (9 AM - 12 PM).</div>
+        <div id="lista-manana" class="lista-items"><p style="color:var(--muted); text-align:center;">Agrega platillos de la mañana.</p></div>
+        <label>🎟 Tarjeta de Sellos (Barbacoa):</label>
+        <select id="sellos-manana">
+          <option value="1ª Compra (Solicitar tarjeta en caja)">🆕 1ª Compra (Solicitar tarjeta en caja)</option>
+          <option value="Ya tengo tarjeta (Sumar sello en caja)">🎟 Ya tengo tarjeta (Sumar sello en caja)</option>
+          <option value="Canjear 5ª GRATIS (5 tacos barbacoa)">🎁 ¡Tengo 4 sellos! (Canjear 5 tacos gratis)</option>
+        </select>
+        <label>🏃 Modalidad:</label>
+        <select id="entrega-manana">
+          <option value="Paso a recoger para llevar">🛍 Paso a recoger para llevar</option>
+          <option value="Comer ahí en el local">🍽 Comer ahí en el local</option>
+        </select>
+        <label>📝 Notas:</label>
+        <input type="text" id="notas-manana" placeholder="Ej. 1/2 kg barbacoa, salsa verde...">
+        <div class="total-row"><span>Total Mañana:</span><h2 id="total-manana">$0.00</h2></div>
+        <button class="btn-wa-send" onclick="enviarWhatsApp('manana')">📲 Apartar Pedido Mañana</button>
+      </aside>
+    </div>
+  </div>
+
+  <div class="separador-turnos">
+    ⬇ MENÚ DE NOCHE ABAJO • CENADURÍA GARIN (7:00 PM - 11:00 PM) ⬇
+  </div>
+
+  <!-- 3. ABAJO: MENÚ NOCHE + CARRITO NOCHE -->
+  <div id="bloque-noche" class="fila-negocio">
+    <div class="titulo-turno">
+      <h2>🌙 Noches: Cenaduría GARIN (7:00 PM - 11:00 PM)</h2>
+      <p>Agrega tus tacos o gringas de la noche y apártalos en el carrito de la derecha</p>
+    </div>
+
+    <div class="grid-menu-carrito">
+      <div class="productos-grid">
+        <div class="card">
+          <div><div class="card-top"><span class="tag hot">Maíz</span><span class="price">$16</span></div><h4>Taco de Bistec (Maíz)</h4><p>Carne de res picada a la plancha, jugosa en tortilla de maíz.</p></div>
+          <button class="btn-add" onclick="agregar('noche','Taco Bistec Maíz',16)">+ Agregar</button>
+        </div>
+        <div class="card">
+          <div><div class="card-top"><span class="tag hot">Maíz</span><span class="price">$16</span></div><h4>Taco al Pastor (Maíz)</h4><p>Carne adobada tradicional con cebolla y cilantro.</p></div>
+          <button class="btn-add" onclick="agregar('noche','Taco Pastor Maíz',16)">+ Agregar</button>
+        </div>
+        <div class="card">
+          <div><div class="card-top"><span class="tag hot">Maíz</span><span class="price">$16</span></div><h4>Taco de Chorizo (Maíz)</h4><p>Chorizo bien sazonado y doradito en maíz.</p></div>
+          <button class="btn-add" onclick="agregar('noche','Taco Chorizo Maíz',16)">+ Agregar</button>
+        </div>
+        <div class="card">
+          <div><div class="card-top"><span class="tag hot">Maíz</span><span class="price">$16</span></div><h4>Taco de Médula (Maíz)</h4><p>Médula fresca de res, súper suave en tortilla de maíz.</p></div>
+          <button class="btn-add" onclick="agregar('noche','Taco Médula Maíz',16)">+ Agregar</button>
+        </div>
+        <div class="card">
+          <div><div class="card-top"><span class="tag">Especial</span><span class="price">$18</span></div><h4>Taco de Tripa (Maíz)</h4><p>Tripa limpia al punto que pidas (suave o doradita).</p></div>
+          <button class="btn-add" onclick="agregar('noche','Taco Tripa Maíz',18)">+ Agregar</button>
+        </div>
+        <div class="card">
+          <div><div class="card-top"><span class="tag hot">Harina</span><span class="price">$30</span></div><h4>Taco de Harina</h4><p>Tortilla de harina grande con el guiso que elijas (pon guiso en notas).</p></div>
+          <button class="btn-add" onclick="agregar('noche','Taco de Harina',30)">+ Agregar</button>
+        </div>
+        <div class="card star">
+          <div><div class="card-top"><span class="tag">⭐ Favorita</span><span class="price">$40</span></div><h4>Gringa</h4><p>Tortilla de harina con abundante queso derretido y carne al gusto.</p></div>
+          <button class="btn-add" onclick="agregar('noche','Gringa',40)">+ Agregar</button>
+        </div>
+        <div class="card">
+          <div><div class="card-top"><span class="tag blue">Bebida</span><span class="price">$25</span></div><h4>Agua Fresca 1/2 Litro</h4><p>Horchata o Jamaica natural recién preparada.</p></div>
+          <button class="btn-add" onclick="agregar('noche','Agua Fresca 1/2L',25)">+ Agregar</button>
+        </div>
+      </div>
+
+      <aside id="carrito-noche" class="carrito">
+        <div class="carrito-head">
+          <h3>🌙 Carrito Noche</h3>
+          <div><span id="badge-noche" class="badge">0 art.</span><button class="btn-clear" onclick="vaciar('noche')">Vaciar</button></div>
+        </div>
+        <div class="aviso">⚠ Sin domicilio: Recoge en Morelos #305 Sur (7 PM - 11 PM).</div>
+        <div id="lista-noche" class="lista-items"><p style="color:var(--muted); text-align:center;">Agrega tacos o gringas de la noche.</p></div>
+        <label>🎟 Tarjeta de Sellos (Cenaduría):</label>
+        <select id="sellos-noche">
+          <option value="1ª Compra (Solicitar tarjeta en caja)">🆕 1ª Compra (Solicitar tarjeta en caja)</option>
+          <option value="Ya tengo tarjeta (Sumar sello en caja)">🎟 Ya tengo tarjeta (Sumar sello en caja)</option>
+          <option value="Canjear 5ª GRATIS (5 tacos cena)">🎁 ¡Tengo 4 sellos! (Canjear 5 tacos gratis)</option>
+        </select>
+        <label>🏃 Modalidad:</label>
+        <select id="entrega-noche">
+          <option value="Paso a recoger para llevar">🛍 Paso a recoger para llevar</option>
+          <option value="Comer ahí en el local">🍽 Comer ahí en el local</option>
+        </select>
+        <label>📝 Notas:</label>
+        <input type="text" id="notas-noche" placeholder="Ej. Gringa de pastor, tripa bien dorada...">
+        <div class="total-row"><span>Total Noche:</span><h2 id="total-noche">$0.00</h2></div>
+        <button class="btn-wa-send" onclick="enviarWhatsApp('noche')">📲 Apartar Pedido Noche</button>
+      </aside>
+    </div>
+  </div>
+
+  <!-- 4. SECCIÓN EXTRA: POR QUÉ VOLVER A GARIN -->
+  <section class="extra-section">
+    <div class="section-head">
+      <span class="eyebrow">TRADICIÓN Y SAZÓN EN EL MANTE</span>
+      <h2>🔥 ¿Por qué todos vuelven a GARIN?</h2>
+      <p>Dos horarios, el mismo compromiso: servir bien, caliente y al momento.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-box">
+        <span class="feature-icon">🥩</span>
+        <h3>Carne Fresca del Día</h3>
+        <p>Barbacoa recién salida por la mañana y cortes al momento por la noche: bistec, pastor, chorizo, médula y tripa limpia.</p>
+      </div>
+      <div class="feature-box">
+        <span class="feature-icon">🌶️</span>
+        <h3>Salsas Caseras de Verdad</h3>
+        <p>Salsa verde, roja y complementos frescos preparados diario para darle el toque exacto a tus tacos o menudo.</p>
+      </div>
+      <div class="feature-box">
+        <span class="feature-icon">⚡</span>
+        <h3>Aparta y Pasa Sin Esperar</h3>
+        <p>Arma tu orden desde aquí, mándala por WhatsApp y pasa directo a Morelos #305 Sur sin hacer fila larga.</p>
+      </div>
+      <div class="feature-box">
+        <span class="feature-icon">🎟️</span>
+        <h3>Premiamos tu Lealtad</h3>
+        <p>En cada visita te sellamos tu tarjeta en caja. Al juntar 4 compras, ¡tu 5ª visita lleva 5 tacos de regalo!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SECCIÓN EXTRA: RESEÑAS DE CLIENTES -->
+  <section id="resenas" class="extra-section">
+    <div class="section-head">
+      <span class="eyebrow">OPINIONES DE NUESTROS CLIENTES</span>
+      <h2>⭐ Lo que dicen en Ciudad Mante</h2>
+      <p>Quienes prueban la barbacoa de la mañana o la cenaduría de la noche siempre regresan.</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div>
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"La barbacoa de la mañana está bien suave y nada grasosa, y el menudo para llevar viene súper bien servido. Ya casi lleno mi tarjeta de sellos."</p>
+        </div>
+        <div class="reviewer">
+          <strong>Carlos Hernández</strong>
+          <span>Cliente Turno Mañana</span>
+        </div>
+      </div>
+      <div class="review-card">
+        <div>
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"Los tacos de tripa bien doradita y los de médula en la noche son otro rollo. Aparto por WhatsApp antes de salir del jale y ya me los tienen listos."</p>
+        </div>
+        <div class="reviewer">
+          <strong>Fernanda Morales</strong>
+          <span>Cliente Cenaduría</span>
+        </div>
+      </div>
+      <div class="review-card">
+        <div>
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"Las gringas vienen con bastante queso y carne, muy buen precio y excelente atención en el local de la Morelos."</p>
+        </div>
+        <div class="reviewer">
+          <strong>Jorge Luis Ramírez</strong>
+          <span>Cd. Mante, Tamps.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SECCIÓN EXTRA: PREGUNTAS FRECUENTES -->
+  <section class="extra-section">
+    <div class="section-head">
+      <span class="eyebrow">DUDAS RÁPIDAS</span>
+      <h2>❓ Preguntas Frecuentes</h2>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary>¿Cómo funciona la tarjeta de los 4 sellos y la 5ª gratis?</summary>
+        <p>Cuando pases a recoger tu pedido o consumas en el local, pídele tu tarjeta física al encargado en caja. En cada compra te ponemos un sello (hay tarjeta para Barbacoa en la mañana y otra para Cenaduría en la noche). Al juntar 4 sellos, en tu 5ª visita presentas tu tarjeta en caja y te regalamos tus 5 tacos.</p>
+      </details>
+      <details>
+        <summary>¿Tienen servicio a domicilio?</summary>
+        <p>Por el momento no contamos con reparto a domicilio. Puedes apartar tu orden aquí por WhatsApp para que la tengamos lista cuando pases a recogerla a Calle Morelos #305 Sur, o venir a comer directo en el local.</p>
+      </details>
+      <details>
+        <summary>¿Puedo pedir menos de 1 kilo de barbacoa (1/4 o 1/2 kilo)?</summary>
+        <p>¡Claro! Agrega el producto de Barbacoa al carrito de la mañana y en el cuadro de "Notas" escribe exactamente cuánto quieres (por ejemplo: "1/2 kilo de barbacoa" o "$150 pesos de barbacoa").</p>
+      </details>
+      <details>
+        <summary>¿De qué carne son los tacos de harina y las gringas en la noche?</summary>
+        <p>Puedes pedirlos de bistec, pastor, chorizo, médula o tripa. Solo selecciona el Taco de Harina o la Gringa y escribe en "Notas" de qué carne los quieres.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 7. LLAMADO FINAL -->
+  <section class="cta-final">
+    <div class="cta-box">
+      <h2>¿Ya se te antojaron? 🌮🔥</h2>
+      <p>Sube al menú de tu turno, arma tu pedido en segundos y apártalo directo por WhatsApp.</p>
+      <div class="hero-btns">
+        <a href="#bloque-manana">☀ Pedir Turno Mañana</a>
+        <a href="#bloque-noche">🌙 Pedir Turno Noche</a>
+        <a href="https://wa.me" target="_blank" class="sec">💬 Mandar WhatsApp Directo</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast">✅ Agregado al pedido</div>
+
+  <footer>© 2026 Taquería y Cenaduría GARIN • Calle Morelos #305 Sur, Zona Centro, Cd. Mante, Tamaulipas.</footer>
+
+  <script>
+    const TELEFONO = '528312912720';
+    const carritos = { manana: [], noche: [] };
+
+    function actualizarHorario() {
+      const pill = document.getElementById('estado-local');
+      const h = new Date().getHours();
+      if (h >= 9 && h < 12) {
+        pill.textContent = '🟢 Abierto ahora (Turno Mañana)';
+        pill.classList.add('open');
+      } else if (h >= 19 && h < 23) {
+        pill.textContent = '🟢 Abierto ahora (Turno Noche)';
+        pill.classList.add('open');
+      } else if (h >= 12 && h < 19) {
+        pill.textContent = '⏰ Abrimos hoy a las 7:00 PM';
+      } else {
+        pill.textContent = '⏰ Abrimos mañana a las 9:00 AM';
+      }
+    }
+    actualizarHorario();
+
+    function mostrarToast(texto) {
+      const t = document.getElementById('toast');
+      t.textContent = texto;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 1800);
+    }
+
+    function agregar(turno, nombre, precio) {
+      const item = carritos[turno].find(i => i.nombre === nombre);
+      if (item) { item.cantidad++; } else { carritos[turno].push({ nombre, precio, cantidad: 1 }); }
+      pintar(turno);
+      mostrarToast('✅ ' + nombre + ' agregado');
+    }
+
+    function cambiar(turno, idx, delta) {
+      carritos[turno][idx].cantidad += delta;
+      if (carritos[turno][idx].cantidad <= 0) carritos[turno].splice(idx, 1);
+      pintar(turno);
+    }
+
+    function vaciar(turno) {
+      carritos[turno] = [];
+      pintar(turno);
+    }
+
+    function pintar(turno) {
+      const lista = carritos[turno];
+      const box = document.getElementById('lista-' + turno);
+      const totalEl = document.getElementById('total-' + turno);
+      const badge = document.getElementById('badge-' + turno);
+
+      const cantTotal = lista.reduce((a, b) => a + b.cantidad, 0);
+      badge.textContent = cantTotal + ' art.';
+
+      if (lista.length === 0) {
+        box.innerHTML = '<p style="color:var(--muted); text-align:center;">Agrega productos de este menú.</p>';
+        totalEl.textContent = '$0.00';
+        return;
+      }
+
+      box.innerHTML = '';
+      let suma = 0;
+      lista.forEach((it, i) => {
+        const sub = it.precio * it.cantidad;
+        suma += sub;
+        box.innerHTML += `
+          <div class="item-row">
+            <div><strong>${it.nombre}</strong><br><small style="color:var(--muted)">$${it.precio} c/u • $${sub}</small></div>
+            <div>
+              <button class="btn-qty" onclick="cambiar('${turno}', ${i}, -1)">-</button>
+              <strong>${it.cantidad}</strong>
+              <button class="btn-qty" onclick="cambiar('${turno}', ${i}, 1)">+</button>
+            </div>
+          </div>`;
+      });
+      // Actualiza el monto total a pagar en pantalla
+      totalEl.textContent = '$' + suma.toFixed(2);
+    }
+
+    // Construye el ticket del pedido y abre WhatsApp con el mensaje listo
+    function enviarWhatsApp(turno) {
+      const lista = carritos[turno];
+
+      // Evita enviar pedidos vacíos
+      if (lista.length === 0) {
+        alert('Agrega al menos un producto primero.');
+        return;
+      }
+
+      // Obtiene el turno, opción de tarjeta de sellos, modalidad y notas extra
+      const titulo = turno === 'manana' ? 'TURNO MAÑANA (Barbacoa/Menudo)' : 'TURNO NOCHE (Cenaduría)';
+      const sellos = document.getElementById('sellos-' + turno).value;
+      const entrega = document.getElementById('entrega-' + turno).value;
+      const notas = document.getElementById('notas-' + turno).value.trim();
+
+      // Encabezado del ticket de WhatsApp
+      let msg = `🌮 *NUEVO PEDIDO - GARIN* 🌮\n🕒 *${titulo}*\n\n`;
+      let total = 0;
+
+      // Recorre cada producto del carrito para listar cantidad y subtotal
+      lista.forEach(it => {
+        const sub = it.precio * it.cantidad;
+        total += sub;
+        msg += `• *${it.cantidad}x* ${it.nombre} ($${sub})\n`;
+      });
+
+      // Agrega el resumen de pago, tarjeta de sellos y forma de entrega
+      msg += `\n💰 *Total:* $${total.toFixed(2)}\n🎟 *Sellos:* ${sellos}\n📍 *Modalidad:* ${entrega}`;
+
+      // Si el cliente escribió especificaciones (ej. tripa dorada, 1/2 kg), las incluye
+      if (notas) msg += `\n📝 *Notas:* ${notas}`;
+
+      // Abre la API de WhatsApp codificando saltos de línea y emojis
+      window.open(`https://wa.me{TELEFONO}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+  </script>
+</body>
+</html>
